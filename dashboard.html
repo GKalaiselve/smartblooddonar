@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Blood</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>Smart Blood</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search.html">Search Donor</a></li>
+                <li><a href="request.html">Request Blood</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="notifications.html">Notifications</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="profile.html" class="btn btn-outline"><i class="fas fa-user"></i> Profile</a>
+                <button onclick="logout()" class="btn btn-primary"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <div>
+                    <h2 id="greeting">Welcome</h2>
+                    <p id="roleInfo"></p>
+                </div>
+                <div>
+                    <a href="stats.html" class="btn btn-outline"><i class="fas fa-chart-line"></i> View Stats</a>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-info-circle"></i> Quick Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="d_totalRequests">0</div>
+                            <div class="stat-label">My Requests</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="d_fulfilled">0</div>
+                            <div class="stat-label">Fulfilled</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="d_pending">0</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card" id="donorActions" style="display:none;">
+                    <h3><i class="fas fa-hand-holding-medical"></i> Donor Controls</h3>
+                    <p style="margin-bottom:0.5rem;">Availability</p>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="availabilityToggle">
+                        <span class="slider"></span>
+                    </label>
+                    <div style="margin-top:1rem;">
+                        <label for="lastDonation">Last Donation Date</label>
+                        <input type="date" id="lastDonation" class="form-control" />
+                        <button id="saveDonorInfo" class="btn btn-primary" style="margin-top:0.75rem;">Save</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-card" id="receiverActions" style="display:none;">
+                    <h3><i class="fas fa-briefcase-medical"></i> Receiver Actions</h3>
+                    <a href="request.html" class="btn btn-primary"><i class="fas fa-plus"></i> Create Request</a>
+                    <a href="search.html" class="btn btn-outline" style="margin-left:0.5rem;"><i class="fas fa-search"></i> Search Donors</a>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-list"></i> Recent Activity</h3>
+                    <div id="recentActivity">No recent activity</div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3><i class="fas fa-bell"></i> My Requests</h3>
+                <div id="myRequests"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Smart Blood. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+
